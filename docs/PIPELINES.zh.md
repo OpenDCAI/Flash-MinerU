@@ -10,17 +10,17 @@ MinerU 2.5 与 MinerU 4 依赖不同的大版本运行栈。请分别创建环�
 # MinerU 2.5、2.5 Pro 2604 与 2.5 Pro 2605
 conda create -n flash-mineru25 python=3.11 -y
 conda activate flash-mineru25
-pip install "flash-mineru[mineru25]==1.1.0"
+pip install "flash-mineru[mineru25]==1.1.1"
 
 # MinerU 4 Flash/Basic，或者搭配外部 VLM Server 的 Standard/Advanced
 conda create -n flash-mineru4 python=3.11 -y
 conda activate flash-mineru4
-pip install "flash-mineru[mineru4]==1.1.0"
+pip install "flash-mineru[mineru4]==1.1.1"
 
 # 每张 GPU 常驻一套本地 vLLM 模型栈的 MinerU 4 Advanced
 conda create -n flash-mineru4-local python=3.11 -y
 conda activate flash-mineru4-local
-pip install "flash-mineru[mineru4-local-vllm]==1.1.0"
+pip install "flash-mineru[mineru4-local-vllm]==1.1.1"
 ```
 
 本地 vLLM extra 是 Flash-MinerU 实测过的 CUDA 12 组合，由本项目维护，不代表 MinerU 上游的官方支持声明。加载模型前先确认当前环境：

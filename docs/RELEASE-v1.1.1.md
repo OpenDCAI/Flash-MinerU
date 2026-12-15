@@ -1,10 +1,12 @@
-# Flash-MinerU v1.1.0
+# Flash-MinerU v1.1.1
 
 [中文](#中文) · [English](#english)
 
 ## 中文
 
-Flash-MinerU 1.1.0 将项目从单条 MinerU 2.5 加速实现扩展为一套基于 RayOrch 的版本化 MinerU Pipeline 集合。本版本依赖已发布的 `rayorch>=0.1.1,<0.2`，在保留 `MineruEngine.run()` 历史返回结构和主要构造参数的同时，为 MinerU 2.5、2.5 Pro 与 MinerU 4 多种执行形态提供统一入口。
+在预装 vLLM 0.26 的镜像中使用 MinerU 2.5 时，安装 `flash-mineru==1.1.1` 和 `mineru-vl-utils[vllm]>=2.1,<3`。本版只在 vLLM 0.10 上启用旧的 Transformers 兼容补丁。下方九条管线的数据来自 1.1.0 的历史基准，本次四卡复测覆盖 MinerU 2.5。
+
+Flash-MinerU 1.1.1 将项目从单条 MinerU 2.5 加速实现扩展为一套基于 RayOrch 的版本化 MinerU Pipeline 集合。本版本依赖已发布的 `rayorch>=0.1.1,<0.2`，在保留 `MineruEngine.run()` 历史返回结构和主要构造参数的同时，为 MinerU 2.5、2.5 Pro 与 MinerU 4 多种执行形态提供统一入口。
 
 ### 主要更新
 
@@ -23,11 +25,11 @@ Flash-MinerU 是 OpenDCAI 独立维护的 RayOrch 衍生项目，并非 MinerU �
 ### 安装
 
 ```bash
-pip install "flash-mineru[mineru25]==1.1.0"
+pip install "flash-mineru[mineru25]==1.1.1"
 # 或
-pip install "flash-mineru[mineru4]==1.1.0"
+pip install "flash-mineru[mineru4]==1.1.1"
 # 或
-pip install "flash-mineru[mineru4-local-vllm]==1.1.0"
+pip install "flash-mineru[mineru4-local-vllm]==1.1.1"
 ```
 
 MinerU 2.5 与 MinerU 4 依赖栈不兼容，请不要在同一环境中混装。完整说明见 `docs/PIPELINES.zh.md` 与 `docs/BENCHMARK.zh.md`。
@@ -42,7 +44,9 @@ MinerU 2.5 与 MinerU 4 依赖栈不兼容，请不要在同一环境中混装�
 
 ## English
 
-Flash-MinerU 1.1.0 grows from a single MinerU 2.5 acceleration path into a versioned collection of MinerU pipelines powered by RayOrch. It now depends on the released `rayorch>=0.1.1,<0.2`, preserves the main `MineruEngine` construction and `run()` result contract, and provides one entry point for MinerU 2.5, 2.5 Pro, and several MinerU 4 deployment shapes.
+For MinerU 2.5 on images with vLLM 0.26, install `flash-mineru==1.1.1` and `mineru-vl-utils[vllm]>=2.1,<3`. The legacy Transformers compatibility hook now runs only on vLLM 0.10. The nine pipeline results below come from the 1.1.0 benchmarks. The four-GPU regression for this fix covered MinerU 2.5.
+
+Flash-MinerU 1.1.1 grows from a single MinerU 2.5 acceleration path into a versioned collection of MinerU pipelines powered by RayOrch. It now depends on the released `rayorch>=0.1.1,<0.2`, preserves the main `MineruEngine` construction and `run()` result contract, and provides one entry point for MinerU 2.5, 2.5 Pro, and several MinerU 4 deployment shapes.
 
 ### Highlights
 
@@ -61,11 +65,11 @@ Flash-MinerU is independently maintained by OpenDCAI and is not an official Mine
 ### Install
 
 ```bash
-pip install "flash-mineru[mineru25]==1.1.0"
+pip install "flash-mineru[mineru25]==1.1.1"
 # or
-pip install "flash-mineru[mineru4]==1.1.0"
+pip install "flash-mineru[mineru4]==1.1.1"
 # or
-pip install "flash-mineru[mineru4-local-vllm]==1.1.0"
+pip install "flash-mineru[mineru4-local-vllm]==1.1.1"
 ```
 
 Do not install MinerU 2.5 and MinerU 4 extras into the same environment. See `docs/PIPELINES.md` and `docs/BENCHMARK.md` for the full guide.

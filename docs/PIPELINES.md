@@ -10,17 +10,17 @@ MinerU 2.5 and MinerU 4 require incompatible major dependency stacks. Create a s
 # MinerU 2.5, 2.5 Pro 2604, and 2.5 Pro 2605
 conda create -n flash-mineru25 python=3.11 -y
 conda activate flash-mineru25
-pip install "flash-mineru[mineru25]==1.1.0"
+pip install "flash-mineru[mineru25]==1.1.1"
 
 # MinerU 4 Flash/Basic, or Standard/Advanced with an external VLM server
 conda create -n flash-mineru4 python=3.11 -y
 conda activate flash-mineru4
-pip install "flash-mineru[mineru4]==1.1.0"
+pip install "flash-mineru[mineru4]==1.1.1"
 
 # MinerU 4 Advanced with one local vLLM model stack per GPU
 conda create -n flash-mineru4-local python=3.11 -y
 conda activate flash-mineru4-local
-pip install "flash-mineru[mineru4-local-vllm]==1.1.0"
+pip install "flash-mineru[mineru4-local-vllm]==1.1.1"
 ```
 
 The local-vLLM extra is the Flash-MinerU-tested CUDA 12 combination. It is maintained by this project and must not be read as an upstream MinerU support statement. Before loading a model, verify the selected environment:

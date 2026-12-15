@@ -113,7 +113,7 @@ MinerU 2.5 与 MinerU 4 依赖不同的大版本运行栈。轻量 Driver 可以
 
 不要在同一个环境中同时安装 MinerU 2.5 与 MinerU 4 extras。如果一个 Driver 需要运行两代管线，请使用独立 conda 环境和 RayOrch `runtime_env`。`flash-mineru[vllm]` 仅作为旧版 MinerU 2.5 兼容别名保留，新环境不建议使用。
 
-在预装 vLLM 0.26 的镜像中单独使用 MinerU 2.5 的 `MinerU25VlmPage` 时，可在本源码目录运行 `python -m pip install . 'mineru-vl-utils[vllm]>=2.1,<3'`。2.1 的同步客户端让 vLLM 处理原图一次。旧版客户端会重复处理图片，可能把纯文字页识别成整页图片。请用带已知文字的样本验收。
+在预装 vLLM 0.26 的镜像中单独使用 MinerU 2.5 的 `MinerU25VlmPage` 时，运行 `python -m pip install 'flash-mineru==1.1.1' 'mineru-vl-utils[vllm]>=2.1,<3'`。2.1 的同步客户端让 vLLM 处理原图一次。旧版客户端会重复处理图片，可能把纯文字页识别成整页图片。请用带已知文字的样本验收。
 
 ## 准备模型
 
