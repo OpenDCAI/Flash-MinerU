@@ -236,7 +236,15 @@ def test_v4_advanced_local_rejects_external_vlm_server():
         )
 
 
-def test_local_vllm_compatibility_hook_is_idempotent():
+def test_vllm_026_does_not_patch_transformers(monkeypatch):
+    monkeypatch.setattr("flash_mineru._vllm_compat.version", lambda _: "0.26.0")
+    # The legacy plugin should exit before even importing Transformers.
+    monkeypatch.setitem(sys.modules, "transformers", None)
+    register_transformers_5_compatibility()
+
+
+def test_local_vllm_compatibility_hook_is_idempotent(monkeypatch):
+    monkeypatch.setattr("flash_mineru._vllm_compat.version", lambda _: "0.10.1.1")
     register_transformers_5_compatibility()
     register_transformers_5_compatibility()
 

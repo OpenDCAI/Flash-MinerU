@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib
 import os
 import sys
+from importlib.metadata import version
 from pathlib import Path
 
 
@@ -54,6 +55,11 @@ def register_transformers_5_compatibility() -> None:
     this function through its general-plugin entry point in both the frontend
     and every spawned EngineCore process.
     """
+
+    # The plugin is discovered by *every* vLLM install. Newer vLLM writes
+    # Qwen2VLConfig.rope_theta itself and needs the original writable config.
+    if not version("vllm").startswith("0.10."):
+        return
 
     from transformers import PreTrainedTokenizerBase, __version__
 

@@ -113,6 +113,8 @@ MinerU 2.5 and MinerU 4 use incompatible major dependency stacks. Install the ba
 
 Do not install the MinerU 2.5 and MinerU 4 extras in the same environment. Use separate conda environments and RayOrch `runtime_env` when one driver must run both generations. `flash-mineru[vllm]` remains an old MinerU 2.5 compatibility alias and is not recommended for new setups.
 
+For the standalone MinerU 2.5 `MinerU25VlmPage` operator on an image with vLLM 0.26, run `python -m pip install . 'mineru-vl-utils[vllm]>=2.1,<3'` from this checkout. The 2.1 synchronous client passes the original image to vLLM for a single preprocessing pass. Older clients can process the input twice and classify a text page as a full-page image. Verify a sample with known text.
+
 ## Prepare models
 
 Model preparation is explicit: importing Flash-MinerU never downloads checkpoints.
